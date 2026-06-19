@@ -1,1 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Website</title>
 
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+/* BACKGROUND TEXT */
+
+.bg-text{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    color:rgba(255,255,255,0.05);
+    font-size:38px;
+    font-weight:bold;
+    line-height:80px;
+    z-index:0;
+}
+
+.bg-text span{
+    margin-right:40px;
+    white-space:nowrap;
+}
+
+/* BUTTONS */
+
+.btn{
+    padding:15px 40px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.green{
+    background:#00ff99;
+    color:black;
+}
+
+.blue{
+    background:#00aaff;
+    color:white;
+}
+
+.yellow{
+    background:yellow;
+    color:black;
+}
+
+.gray{
+    background:gray;
+    color:white;
+}
+
+/* HOME PAGE */
+
+#homePage{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+#homePage h1{
+    font-size:60px;
+}
+
+#homePage p{
+    color:#ccc;
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+
+.box{
+    width:320px;
+    background:#111;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.box h2{
+    color:white;
+}
+
+.box input{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    box-sizing:border-box;
+}
+
+/* EARN PAGE */
+
+#earnPage{
+    display:none;
+    background:black;
+    color:white;
+    text-align:center;
+    padding-top:70px;
+    height:100vh;
+    position:relative;
+    z-index:2;
+}
+
+/* WITHDRAW PAGE */
+
+#withdrawPage{
+    display:none;
+    background:black;
+    color:white;
+    text-align:center;
+    padding-top:70px;
+    height:100vh;
+    position:relative;
+    z-index:2;
+}
+
+/* CONTACT PAGE */
+
+#contactPage{
+    display:none;
+    background:black;
+    color:white;
+    text-align:center;
+    padding-top:70px;
+    height:100vh;
+    position:relative;
+    z-index:2;
+}
+
+.withdraw-input{
+    width:300px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="bg-text">
+
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+<span>START EARN WATCH ADS</span>
+
+</div>
+
+
+
+<!-- HOME PAGE -->
+
+<div id="homePage">
+
+<h1>WELCOME</h1>
+
+<p>Start Earning By Watching Ads</p>
+
+<button class="btn green" onclick="checkLogin()">
+START NOW
+</button>
+
+</div>
+
+
+
+<!-- LOGIN PAGE -->
+
+<div class="popup" id="loginPopup">
+
+<div class="box">
+
+<h2>LOGIN</h2>
+
+<input type="email"
+id="loginEmail"
+placeholder="Email">
+
+<input type="password"
+id="loginPassword"
+placeholder="Password">
+
+<br><br>
+
+<button class="btn green"
+onclick="loginUser()">
+LOGIN
+</button>
+
+<br><br>
+
+<button class="btn gray"
+onclick="openRegister()">
+REGISTER
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- REGISTER PAGE -->
+
+<div class="popup" id="registerPopup">
+
+<div class="box">
+
+<h2>REGISTER</h2>
+
+<input type="text"
+id="regUsername"
+placeholder="Username">
+
+<input type="email"
+id="regEmail"
+placeholder="Email">
+
+<input type="password"
+id="regPassword"
+placeholder="Password">
+
+<br><br>
+
+<button class="btn green"
+onclick="registerUser()">
+CREATE ACCOUNT
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- EARN PAGE -->
+
+<div id="earnPage">
+
+<h1>
+WELCOME
+<span id="showUsername"></span>
+</h1>
+
+<h2>
+Points :
+<span id="showPoints">0.00</span>
+</h2>
+
+<button class="btn yellow"
+onclick="watchAds()">
+WATCH ADS
+</button>
+
+<br><br>
+
+<button class="btn blue"
+onclick="openWithdraw()">
+WITHDRAW
+</button>
+
+<br><br>
+
+<button class="btn gray"
+onclick="openContactPage()">
+CONTACT US
+</button>
+
+</div>
+
+
+
+<!-- WITHDRAW PAGE -->
+
+<div id="withdrawPage">
+
+<h1>WITHDRAW MONEY</h1>
+
+<h2>
+Your Points :
+<span id="withdrawPoints">0.00</span>
+</h2>
+
+<p style="font-size:20px;">
+10000 Points = 1$
+</p>
+
+<input type="text"
+id="bankName"
+class="withdraw-input"
+placeholder="Bank Name">
+
+<br><br>
+
+<input type="text"
+id="bankAccount"
+class="withdraw-input"
+placeholder="Bank Account Number">
+
+<br><br>
+
+<button class="btn yellow"
+onclick="submitWithdraw()">
+SUBMIT WITHDRAW
+</button>
+
+<br><br>
+
+<button class="btn gray"
+onclick="backToEarn()">
+BACK
+</button>
+
+</div>
+
+
+
+<!-- CONTACT PAGE -->
+
+<div id="contactPage">
+
+<h1>CONTACT US</h1>
+
+<h2>
+E-mail :
+<br>
+pradeepsandakelum868@gmail.com
+</h2>
+
+<h2>
+Whatsapp :
+<br>
+0705266514
+</h2>
+
+<br><br>
+
+<button class="btn gray"
+onclick="backFromContact()">
+BACK
+</button>
+
+</div>
+
+
+
+<script>
+
+/* START NOW */
+
+function checkLogin(){
+
+    let loggedIn =
+    localStorage.getItem("loggedIn");
+
+    if(loggedIn === "true"){
+
+        showEarnPage();
+
+    }else{
+
+        document.getElementById("loginPopup")
+        .style.display = "flex";
+    }
+}
+
+
+
+/* OPEN REGISTER */
+
+function openRegister(){
+
+    document.getElementById("loginPopup")
+    .style.display = "none";
+
+    document.getElementById("registerPopup")
+    .style.display = "flex";
+}
+
+
+
+/* REGISTER USER */
+
+function registerUser(){
+
+    let username =
+    document.getElementById("regUsername").value;
+
+    let email =
+    document.getElementById("regEmail").value;
+
+    let password =
+    document.getElementById("regPassword").value;
+
+
+    if(username == "" || email == "" || password == ""){
+
+        alert("Please Fill All Fields");
+
+        return;
+    }
+
+
+    let savedEmail =
+    localStorage.getItem("userEmail");
+
+
+    if(savedEmail === email){
+
+        alert("Your Email Already Taken");
+
+        return;
+    }
+
+
+    localStorage.setItem("username", username);
+
+    localStorage.setItem("userEmail", email);
+
+    localStorage.setItem("userPassword", password);
+
+    localStorage.setItem("userPoints", "0");
+
+
+    alert("Register Success");
+
+
+    document.getElementById("registerPopup")
+    .style.display = "none";
+
+    document.getElementById("loginPopup")
+    .style.display = "flex";
+}
+
+
+
+/* LOGIN */
+
+function loginUser(){
+
+    let email =
+    document.getElementById("loginEmail").value;
+
+    let password =
+    document.getElementById("loginPassword").value;
+
+
+    let savedEmail =
+    localStorage.getItem("userEmail");
+
+    let savedPassword =
+    localStorage.getItem("userPassword");
+
+
+    if(savedEmail == null){
+
+        alert("Register First");
+
+        return;
+    }
+
+
+    if(email === savedEmail &&
+       password === savedPassword){
+
+        localStorage.setItem("loggedIn","true");
+
+        showEarnPage();
+
+    }else{
+
+        alert("Wrong Email Or Password");
+    }
+}
+
+
+
+/* SHOW EARN PAGE */
+
+function showEarnPage(){
+
+    document.getElementById("homePage")
+    .style.display = "none";
+
+    document.getElementById("loginPopup")
+    .style.display = "none";
+
+    document.getElementById("registerPopup")
+    .style.display = "none";
+
+    document.getElementById("withdrawPage")
+    .style.display = "none";
+
+    document.getElementById("contactPage")
+    .style.display = "none";
+
+    document.getElementById("earnPage")
+    .style.display = "block";
+
+
+    document.getElementById("showUsername")
+    .innerHTML =
+    localStorage.getItem("username");
+
+
+    let points =
+    localStorage.getItem("userPoints");
+
+    if(points == null){
+
+        points = 0;
+    }
+
+    document.getElementById("showPoints")
+    .innerHTML =
+    parseFloat(points).toFixed(2);
+}
+
+
+
+/* WATCH ADS */
+
+function watchAds(){
+
+    let currentPoints =
+    parseFloat(localStorage.getItem("userPoints"));
+
+    currentPoints += 0.25;
+
+    localStorage.setItem("userPoints", currentPoints);
+
+    document.getElementById("showPoints")
+    .innerHTML =
+    currentPoints.toFixed(2);
+
+    alert("0.25 Points Added");
+}
+
+
+
+/* OPEN WITHDRAW */
+
+function openWithdraw(){
+
+    document.getElementById("earnPage")
+    .style.display = "none";
+
+    document.getElementById("withdrawPage")
+    .style.display = "block";
+
+    document.getElementById("withdrawPoints")
+    .innerHTML =
+    parseFloat(
+    localStorage.getItem("userPoints")
+    ).toFixed(2);
+}
+
+
+
+/* BACK TO EARN */
+
+function backToEarn(){
+
+    document.getElementById("withdrawPage")
+    .style.display = "none";
+
+    document.getElementById("earnPage")
+    .style.display = "block";
+}
+
+
+
+/* CONTACT PAGE */
+
+function openContactPage(){
+
+    document.getElementById("earnPage")
+    .style.display = "none";
+
+    document.getElementById("contactPage")
+    .style.display = "block";
+}
+
+
+
+/* BACK FROM CONTACT */
+
+function backFromContact(){
+
+    document.getElementById("contactPage")
+    .style.display = "none";
+
+    document.getElementById("earnPage")
+    .style.display = "block";
+}
+
+
+
+/* WITHDRAW */
+
+function submitWithdraw(){
+
+    let points =
+    parseFloat(localStorage.getItem("userPoints"));
+
+    let bankName =
+    document.getElementById("bankName").value;
+
+    let bankAccount =
+    document.getElementById("bankAccount").value;
+
+
+
+    if(points < 10000){
+
+        alert("Back To Earn");
+
+        backToEarn();
+
+        return;
+    }
+
+
+
+    if(bankName == "" || bankAccount == ""){
+
+        alert("Please Fill All Fields");
+
+        return;
+    }
+
+
+
+    alert("10000 Points Available - Message Sent To Your Chat ID");
+
+
+
+    /* TELEGRAM */
+
+    let botToken = "YOUR_BOT_TOKEN";
+
+    let chatId = "7432535177";
+
+
+    let message =
+"WITHDRAW REQUEST%0A%0A" +
+
+"Username : " +
+localStorage.getItem("username") +
+"%0A" +
+
+"Points : " +
+points +
+"%0A" +
+
+"Bank Name : " +
+bankName +
+"%0A" +
+
+"Bank Account : " +
+bankAccount;
+
+
+
+    let telegramURL =
+"https://api.telegram.org/bot" +
+botToken +
+"/sendMessage?chat_id=" +
+chatId +
+"&text=" +
+message;
+
+
+
+    fetch(telegramURL)
+    .then(response => response.json())
+    .then(data => {
+
+        alert("Withdraw Request Sent");
+
+    });
+
+
+
+    localStorage.setItem("userPoints","0");
+
+    document.getElementById("showPoints")
+    .innerHTML = "0.00";
+
+    document.getElementById("withdrawPoints")
+    .innerHTML = "0.00";
+}
+
+</script>
+
+</body>
+  </html>
